@@ -1,0 +1,16 @@
+{
+  "name": "Zenith — Zero to Zenith Calisthenics",
+  "short_name": "Zenith",
+  "description": "A 2-year calisthenics journey from zero to zenith. A Silverlight DevTech project.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f0f0e",
+  "theme_color": "#0f0f0e",
+  "icons": [
+    { "src": "icons/zenith.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icons/zenith-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/zenith-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/zenith-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
