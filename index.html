@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0f0e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Zenith — Zero to Zenith Calisthenics · Silverlight DevTech</title>
+  <meta name="description" content="Zenith: a 2-year calisthenics journey from zero to zenith. A Silverlight DevTech project.">
+  <meta name="author" content="Silverlight DevTech">
+  <meta name="copyright" content="© 2026 Silverlight DevTech. All rights reserved.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%233987e5'/%3E%3Cstop offset='1' stop-color='%23f2c45a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230f0f0e'/%3E%3Cpath d='M8 50 L26 18 L34 32 L40 24 L56 50 Z' fill='url(%23g)'/%3E%3Ccircle cx='40' cy='13' r='4' fill='%23f2c45a'/%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta http-equiv="Cache-Control" content="no-store">
+  <link rel="stylesheet" href="css/styles.css?v=24">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#/today" class="brand" aria-label="Zenith home">
+      <svg class="logo-mark" viewBox="0 0 64 44" aria-hidden="true">
+        <defs><linearGradient id="peak" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#3987e5"/><stop offset="1" stop-color="#f2c45a"/></linearGradient></defs>
+        <path d="M2 42 L22 8 L31 23 L38 14 L62 42 Z" fill="url(#peak)"/>
+        <circle cx="38" cy="5" r="3.5" fill="#f2c45a"/>
+      </svg>
+      <span class="wordmark">ZENITH</span>
+    </a>
+    <div id="top-right" class="row"></div>
+  </header>
+
+  <main id="view" class="view"></main>
+
+  <div id="rest" class="rest" hidden>
+    <div class="rest-label">Rest</div>
+    <div id="rest-time" class="rest-time">1:30</div>
+    <button class="btn sm ghost" data-act="rest-add">+15s</button>
+    <button class="btn sm" data-act="rest-skip">Skip</button>
+  </div>
+
+  <nav id="tabs" class="tabs">
+    <a href="#/today" data-tab="today"><span class="ico">◉</span>Today</a>
+    <a href="#/plan" data-tab="plan"><span class="ico">▤</span>Plan</a>
+    <a href="#/skills" data-tab="skills"><span class="ico">⬆</span>Skills</a>
+    <a href="#/progress" data-tab="progress"><span class="ico">↗</span>Progress</a>
+    <a href="#/body" data-tab="body"><span class="ico">⚖</span>Body</a>
+    <a href="#/settings" data-tab="settings"><span class="ico">⚙</span>Settings</a>
+  </nav>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <button class="modal-x" data-act="close" aria-label="Close">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="player" class="player" hidden></div>
+
+  <div id="toast" class="toast" hidden></div>
+  <input type="file" id="import-file" accept="application/json,.json" hidden>
+
+  <!-- ?v= forces browsers to fetch fresh files after an update; bump it when files change -->
+  <script src="js/version.js?v=24"></script>
+  <script src="js/data.js?v=24"></script>
+  <script src="js/catalog.js?v=24"></script>
+  <script src="js/engine.js?v=24"></script>
+  <script src="js/charts.js?v=24"></script>
+  <script src="js/anim.js?v=24"></script>
+  <script src="js/player.js?v=24"></script>
+  <script src="js/app.js?v=24"></script>
+</body>
+</html>
