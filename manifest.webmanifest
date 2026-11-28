@@ -1,7 +1,7 @@
 {
   "name": "Zenith — Zero to Zenith Calisthenics",
   "short_name": "Zenith",
-  "description": "A 2-year calisthenics journey from zero to zenith. A Silverlight DevTech project.",
+  "description": "Your personal calisthenics plan, from zero to zenith. A Silverlight DevTech project.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
