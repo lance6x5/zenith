@@ -69,7 +69,7 @@ function renderTop() {
     return;
   }
   const w = state.progress.week;
-  el.innerHTML = `<span class="pill week-pill">${w > TOTAL_WEEKS ? 'Program complete' : `Week ${w} / ${TOTAL_WEEKS}`}</span>
+  el.innerHTML = `<span class="pill week-pill">${w > TOTAL_WEEKS ? 'Program complete' : `Week ${w}`}</span>
     <button class="user-chip" data-act="switch" title="Switch person">${avatar(state.profile, 'sm')}<span class="uc-name">${esc(state.profile.name)}</span><small>Switch</small></button>`;
 }
 
@@ -114,7 +114,7 @@ function viewOnboarding() {
 
   return `
   <section class="card hero">
-    <div class="eyebrow">Zenith · new person · 2-year journey</div>
+    <div class="eyebrow">Zenith · new person · personal plan</div>
     <h1 style="margin-top:6px">From zero to zenith — your first push-up to front levers.</h1>
     <p class="sub">A 5-minute test finds your exact starting exercise for every movement. After that, the app adapts every session to how hard each set felt.</p>
   </section>
@@ -227,11 +227,11 @@ function viewPicker() {
   <section class="zenith-hero">
     <svg class="logo-mark" viewBox="0 0 64 44" aria-hidden="true"><path d="M2 42 L22 8 L31 23 L38 14 L62 42 Z" fill="url(#peak)"/><circle cx="38" cy="5" r="3.5" fill="#f2c45a"/></svg>
     <h1 class="zenith-title">ZENITH</h1>
-    <div class="zenith-tag">Zero to Zenith · 2-year calisthenics</div>
+    <div class="zenith-tag">Zero to Zenith · personal calisthenics</div>
   </section>
   <section class="picker-head">
     <h1>${people.length ? 'Who’s training?' : 'Welcome!'}</h1>
-    <p class="sub">${people.length ? 'Tap your name to start your session.' : 'Add the first person to build their personal 2-year plan.'}</p>
+    <p class="sub">${people.length ? 'Tap your name to start your session.' : 'Add the first person to build their personal plan.'}</p>
   </section>
   <div class="people">
     ${tiles}
@@ -373,11 +373,11 @@ function viewToday() {
     <div class="row spread"><span class="eyebrow">Hey ${esc(state.profile.name)} 👋</span>
       ${plan.deload ? '<span class="pill warn">Deload week</span>' : ''}</div>
     <div>
-      <h1>${done ? 'Program complete 🏆' : `Week ${p.week} <span class="muted" style="font-weight:400">of ${TOTAL_WEEKS}</span>`}</h1>
+      <h1>${done ? 'Program complete 🏆' : `Week ${p.week}`}</h1>
       <p class="sub">Phase ${phase.id} of ${PHASES.length} · <strong>${phase.name}</strong> · ${phase.split}</p>
     </div>
     <div class="bar"><span style="width:${pct}%"></span></div>
-    <p class="sub" style="font-size:.92rem">${done ? 'You finished the 2-year plan. Keep training on the Peak phase, retest often, and set new goals.' : phase.focus}</p>
+    <p class="sub" style="font-size:.92rem">${done ? 'You’ve finished every phase of your plan. Keep training on the Peak phase, retest often, and set new goals.' : phase.focus}</p>
   </section>
 
   ${state.recovery && !state.active ? `
@@ -411,7 +411,7 @@ function viewToday() {
 
   ${checkInDue ? `
   <section class="card row spread">
-    <div><h3>Weekly check-in</h3><p class="sub" style="margin:2px 0 0">${lastWeigh === null ? 'Log your body weight and waist to track changes over the 2 years.' : `It's been ${lastWeigh} days since your last weigh-in.`}</p></div>
+    <div><h3>Weekly check-in</h3><p class="sub" style="margin:2px 0 0">${lastWeigh === null ? 'Log your body weight and waist to track changes over time.' : `It's been ${lastWeigh} days since your last weigh-in.`}</p></div>
     <button class="btn ghost" data-act="log-body">Log body</button>
   </section>` : ''}
 
@@ -747,7 +747,7 @@ function viewPlan() {
     ${cur.recDays !== state.profile.daysPerWeek ? `<div class="note info">Phase ${cur.id} is designed for ${cur.recDays} days/week. You can change your days in <a href="#/settings">Settings</a> — either way works.</div>` : ''}
   </section>
   <section class="card stack"><h2>How the program works</h2>${how}</section>
-  <h2 style="margin:6px 2px 0">The 2-year roadmap</h2>
+  <h2 style="margin:6px 2px 0">Your roadmap</h2>
   <div class="timeline">${phases}</div>`;
 }
 

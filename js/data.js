@@ -593,7 +593,7 @@ const COOLDOWN_STRETCHES = [
   { name: 'Standing quad stretch', secs: 30, perSide: true, targets: ['knees', 'hips'], cue: 'Knees together, push the hips forward' },
 ];
 
-/* ---------- 2-year phases ---------- */
+/* ---------- Program phases ---------- */
 const PHASES = [
   {
     id: 1, name: 'Foundation', start: 1, end: 8, split: 'Full body', recDays: 3, sets: 3, startSets: 2, rampWeeks: 4,
@@ -705,7 +705,7 @@ const PHASES = [
   },
   {
     id: 8, name: 'Peak & Mastery', start: 97, end: 104, split: 'Push / Pull / Legs', recDays: 5, sets: 3,
-    focus: 'Consolidate, peak and test everything. Then pick your goals for the next two years.',
+    focus: 'Consolidate, peak and test everything. Then pick your next goals.',
     templates: [
       { name: 'Push', slots: ['handstand', 'planche', 'vpush', 'dips', 'push'] },
       { name: 'Pull', slots: ['frontlever', 'backlever', 'muscleup', 'pull', 'row'] },
