@@ -8,6 +8,11 @@ running version shows in the app's footer. Every commit is also listed in [COMMI
 Hand edits are released automatically: the autosync watcher adds a new patch version with a
 "Manual edits" section, or adds to today's one if it is still the latest.
 
+## [0.14.0] - 2026-12-03
+### Added
+- Set a time for a daily reminder in Settings > Daily reminder. It shows a notification at that time while Zenith is open, and an in-app message if notifications are off.
+- Zenith is a web app, so the reminder works while the app is open and someone is signed in; the settings screen says so. Notifications need your permission, which the browser asks for when you set a time.
+
 ## [0.13.1] - 2026-12-03
 ### Added
 - A quick, optional How are you today? check on Today: energy and soreness from 1 to 5. A low energy or high soreness score suggests a gentler session (a little more warm-up, two reps short of target). The plan itself never changes, and the check-in is kept with your history.
