@@ -10,6 +10,7 @@ Hand edits are released automatically: the autosync watcher adds a new patch ver
 
 ## [0.14.3] - 2026-12-03
 ### Manual edits
+- 14:51 - edited `js/form.js`, `tests/`
 - 14:48 - edited `models/`, `vendor/`
 
 ## [0.14.2] - 2026-12-03
