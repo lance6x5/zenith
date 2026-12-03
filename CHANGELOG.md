@@ -8,6 +8,10 @@ running version shows in the app's footer. Every commit is also listed in [COMMI
 Hand edits are released automatically: the autosync watcher adds a new patch version with a
 "Manual edits" section, or adds to today's one if it is still the latest.
 
+## [0.13.1] - 2026-12-03
+### Added
+- A quick, optional How are you today? check on Today: energy and soreness from 1 to 5. A low energy or high soreness score suggests a gentler session (a little more warm-up, two reps short of target). The plan itself never changes, and the check-in is kept with your history.
+
 ## [0.13.0] - 2026-12-03
 ### Added
 - Adaptive rest: after a hard set (one rep or less in reserve) the rest is 30 seconds longer; after an easy set (three or more in reserve) it's 15 seconds shorter. If the rest is already running, it adjusts as you log the effort.

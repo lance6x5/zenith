@@ -65,6 +65,7 @@ function upgradeState(s, colorIdx) {
   s.started = s.started || {};
   s.jointLog = s.jointLog || [];
   s.ease = s.ease || {};
+  s.checkins = s.checkins || {}; // optional daily check-ins, keyed by date (energy, sore)
 
   if ((s.version || 1) < 3) {
     s.history.forEach(h => {

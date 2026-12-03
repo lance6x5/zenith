@@ -378,6 +378,23 @@ function thenAndNowCard() {
   </section>`;
 }
 
+/* Optional daily check-in. It only suggests a gentler session; the plan itself never changes. */
+function checkinCard() {
+  const c = (state.checkins || {})[today()] || {};
+  const scale = (k, label) => `<div class="field"><span>${label}</span><div class="chips">${[1, 2, 3, 4, 5].map(v =>
+    `<button class="btn sm ghost ${c[k] === v ? 'on' : ''}" data-act="checkin" data-k="${k}" data-v="${v}" aria-pressed="${c[k] === v}" aria-label="${label}: ${v}">${v}</button>`).join('')}</div></div>`;
+  const gentle = (c.energy && c.energy <= 2) || (c.sore && c.sore >= 4);
+  const note = gentle
+    ? `<div class="note info">Take it gently today: add 3 minutes of easy movement to your warm-up, and stop each set 2 reps short of your target. Your plan itself is unchanged.</div>`
+    : '';
+  return `<section class="card stack">
+    <div class="card-head"><h3>How are you today?</h3><small>Optional, just for you</small></div>
+    ${scale('energy', 'Energy (1 drained, 5 fresh)')}
+    ${scale('sore', 'Soreness (1 none, 5 very sore)')}
+    ${note}
+  </section>`;
+}
+
 /* Last seven days at a glance, with the next focus. */
 function weeklyCard() {
   const w = weeklySummary(state);
@@ -473,6 +490,8 @@ function viewToday() {
     <div class="stat"><b>${t.sessions}</b><span>total sessions</span></div>
     <div class="stat"><b>${t.reps.toLocaleString()}</b><span>total reps</span></div>
   </section>
+
+  ${checkinCard()}
 
   ${weeklyCard()}
 
@@ -1256,6 +1275,14 @@ document.addEventListener('click', ev => {
     case 'guided': if (!location.hash.includes('workout')) location.hash = '#/workout'; Player.launch(); break;
     case 'guided-set': Player.launch(queueIndexOf(i, j)); break;
     case 'set': markSet(i, j); break;
+    case 'checkin': {
+      state.checkins = state.checkins || {};
+      const day = state.checkins[today()] || (state.checkins[today()] = {});
+      const k = t.dataset.k, v = +t.dataset.v;
+      day[k] = day[k] === v ? null : v; // tap again to clear
+      persist(); render();
+      break;
+    }
     case 'set-rir': {
       const s = state.active.entries[i].sets[j];
       s.rir = s.rir === +t.dataset.v ? null : +t.dataset.v;

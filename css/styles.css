@@ -510,3 +510,6 @@ body::before {
 
 /* Tempo cue (Workout) */
 .ex-meta.tempo { color: var(--accent); }
+
+/* Daily check-in (Today): the chosen score */
+.btn.ghost.on { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
