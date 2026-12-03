@@ -1129,6 +1129,13 @@ function viewSettings() {
     <details ${p.setup === 'custom' ? 'open' : ''}><summary class="btn link" style="padding-left:0">${p.setup === 'custom' ? 'Custom equipment' : 'Customise equipment'} ▸</summary>${equip}</details>
   </section>
   <section class="card stack">
+    <h2>Daily reminder</h2>
+    <p class="sub">A notification at this time each day. Zenith is a web app, so it can only remind you while it's open in a browser or installed app, and only while someone is signed in.</p>
+    <label class="field"><span>Time</span><input type="time" data-setting="reminder" value="${p.reminder || ''}" style="max-width:160px"></label>
+    ${p.reminder ? `<button class="btn link" data-act="clear-reminder" style="justify-self:start;padding-left:0">Turn off reminder</button>` : ''}
+    <small class="muted">${'Notification' in window ? `Notifications: ${Notification.permission}` : 'This browser does not support notifications.'}</small>
+  </section>
+  <section class="card stack">
     <h2>Program position</h2>
     <p class="sub">You're on week ${Math.min(state.progress.week, TOTAL_WEEKS)}. Already experienced? Jump ahead — your exercise levels stay the same (adjust them in Skills).</p>
     <div class="row"><input type="number" id="jump-week" min="1" max="${TOTAL_WEEKS}" value="${Math.min(state.progress.week, TOTAL_WEEKS)}" style="max-width:110px">
@@ -1183,6 +1190,11 @@ function onSetting(el) {
     case 'animations': p.animations = el.checked; break;
     case 'celebrate': p.celebrate = el.checked; break;
     case 'adaptiveRest': p.adaptiveRest = el.checked; break;
+    case 'clear-reminder': state.profile.reminder = null; persist(); render(); toast('Reminder off'); break;
+    case 'reminder':
+      p.reminder = el.value || null;
+      if (p.reminder && 'Notification' in window && Notification.permission === 'default') Notification.requestPermission();
+      break;
     case 'tempo': p.tempo = el.checked; break;
     case 'theme': p.theme = el.value; break;
     case 'accent': p.accent = el.value; break;
@@ -1472,6 +1484,20 @@ document.addEventListener('keydown', ev => {
 
 window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
 render();
+
+/* Daily reminder: checked once every 20 seconds while the app is open. Best effort: browsers may
+   pause background tabs, so the reminder is most reliable with the app open on screen. */
+let lastReminderDay = null;
+setInterval(() => {
+  if (!state || !state.profile.reminder) return;
+  const now = new Date();
+  const hhmm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+  if (hhmm !== state.profile.reminder || lastReminderDay === now.toDateString()) return;
+  lastReminderDay = now.toDateString();
+  const body = `Time for ${state.profile.name}'s workout. Your next session is ready.`;
+  if ('Notification' in window && Notification.permission === 'granted') new Notification('Zenith', { body, tag: 'zenith-daily' });
+  toast(body, 5000);
+}, 20000);
 
 // Offline + install support when served over http(s) (GitHub Pages, serve.py); skipped on file://.
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
