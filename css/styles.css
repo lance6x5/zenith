@@ -513,3 +513,7 @@ body::before {
 
 /* Daily check-in (Today): the chosen score */
 .btn.ghost.on { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+
+/* Connection status (top bar) */
+.net-pill { font-size: .78rem; padding: 3px 10px; border-radius: 999px; background: var(--warn-soft); color: #f0c46a; white-space: nowrap; }
+.net-pill[hidden] { display: none; }
