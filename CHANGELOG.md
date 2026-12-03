@@ -8,6 +8,10 @@ running version shows in the app's footer. Every commit is also listed in [COMMI
 Hand edits are released automatically: the autosync watcher adds a new patch version with a
 "Manual edits" section, or adds to today's one if it is still the latest.
 
+## [0.14.3] - 2026-12-03
+### Manual edits
+- 14:48 - edited `models/`, `vendor/`
+
 ## [0.14.2] - 2026-12-03
 ### Added
 - A small Offline badge appears in the top bar when the connection drops, so it's clear the workouts, progress and demos still work. It goes away when you're back online.
@@ -211,6 +215,7 @@ Hand edits are released automatically: the autosync watcher adds a new patch ver
 - 104-week, 8-phase calisthenics program with 14 progression ladders, workout logging, rest timer,
   level-ups, benchmarks with charts, roadmap and settings.
 
+[0.14.3]: https://github.com/lance6x5/calisthenics-2-year-program/compare/v0.14.2...v0.14.3
 [0.9.1]: https://github.com/lance6x5/calisthenics-2-year-program/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/lance6x5/calisthenics-2-year-program/compare/v0.8.3...v0.9.0
 [0.8.3]: https://github.com/lance6x5/calisthenics-2-year-program/compare/v0.8.2...v0.8.3
