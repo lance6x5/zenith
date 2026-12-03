@@ -378,6 +378,77 @@ function thenAndNowCard() {
   </section>`;
 }
 
+/* Progress card: a picture of this person's totals, drawn on the device (nothing is uploaded).
+   Shared with the system share sheet where it exists; otherwise downloaded as a PNG. */
+async function shareProgressCard() {
+  const W = 1080, H = 1350;
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  const t = totals(state);
+  const streak = weekStreak(state);
+  const earned = badgesFor(state).filter(b => b.earned);
+  const accent = ACCENTS[state.profile.accent] || ACCENTS.blue;
+
+  g.fillStyle = '#0f0f0e';
+  g.fillRect(0, 0, W, H);
+  const glow = g.createRadialGradient(W * 0.2, H * 0.15, 40, W * 0.2, H * 0.15, 760);
+  glow.addColorStop(0, accent + '55');
+  glow.addColorStop(1, '#0f0f0e00');
+  g.fillStyle = glow;
+  g.fillRect(0, 0, W, H);
+
+  g.fillStyle = '#f2c45a';
+  g.font = '600 46px system-ui, sans-serif';
+  g.fillText('ZENITH', 90, 130);
+  g.fillStyle = '#ffffff';
+  g.font = '700 110px system-ui, sans-serif';
+  g.fillText(state.profile.name.slice(0, 18), 90, 320);
+  g.fillStyle = '#8f8e85';
+  g.font = '400 42px system-ui, sans-serif';
+  g.fillText('Training progress', 90, 390);
+
+  const stats = [
+    [t.sessions, 'workouts'], [t.reps.toLocaleString(), 'reps'],
+    [Math.round(t.seconds / 60), 'minutes of holds'], [streak, 'week streak'],
+  ];
+  stats.forEach(([v, label], i) => {
+    const x = 90 + (i % 2) * 470, y = 500 + Math.floor(i / 2) * 230;
+    g.fillStyle = '#1a1a19';
+    g.beginPath(); g.roundRect(x, y, 420, 190, 28); g.fill();
+    g.fillStyle = accent;
+    g.font = '700 84px system-ui, sans-serif';
+    g.fillText(String(v), x + 36, y + 110);
+    g.fillStyle = '#c9c8bf';
+    g.font = '400 32px system-ui, sans-serif';
+    g.fillText(label, x + 36, y + 160);
+  });
+
+  g.fillStyle = '#ffffff';
+  g.font = '600 48px system-ui, sans-serif';
+  g.fillText(`${earned.length} of ${BADGES.length} badges`, 90, 1030);
+  g.fillStyle = '#c9c8bf';
+  g.font = '400 34px system-ui, sans-serif';
+  const names = earned.slice(0, 4).map(b => `${b.icon} ${b.name}`).join('   ');
+  if (names) g.fillText(names, 90, 1090);
+
+  g.fillStyle = '#8f8e85';
+  g.font = '400 30px system-ui, sans-serif';
+  g.fillText('Zero to Zenith · a Silverlight DevTech project', 90, H - 90);
+
+  const blob = await new Promise(res => c.toBlob(res, 'image/png'));
+  const file = new File([blob], 'zenith-progress.png', { type: 'image/png' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: 'My Zenith progress' }); return; } catch { /* cancelled: fall through */ }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'zenith-progress.png';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast('Progress card saved to your downloads');
+}
+
 /* Optional daily check-in. It only suggests a gentler session; the plan itself never changes. */
 function checkinCard() {
   const c = (state.checkins || {})[today()] || {};
@@ -959,7 +1030,7 @@ function viewProgress() {
   </section>
 
   <section class="card">
-    <div class="card-head"><h3>Badges</h3><small>${badgesFor(state).filter(b => b.earned).length} of ${BADGES.length} earned</small></div>
+    <div class="card-head"><h3>Badges</h3><div class="row"><small>${badgesFor(state).filter(b => b.earned).length} of ${BADGES.length} earned</small><button class="btn sm ghost" data-act="share-card">Share progress</button></div></div>
     <div class="badge-grid">${badgesFor(state).map(b => `<div class="badge ${b.earned ? 'earned' : ''}" title="${b.hint}">
       <span class="b-ic" aria-hidden="true">${b.earned ? b.icon : '🔒'}</span><strong>${b.name}</strong><small>${b.earned ? 'Earned' : b.hint}</small></div>`).join('')}</div>
   </section>
@@ -1344,6 +1415,7 @@ document.addEventListener('click', ev => {
     case 'rest-skip': stopRest(); break;
     case 'retest': showRetest(); break;
     case 'toggle-table': ui.showTable = !ui.showTable; render(); break;
+    case 'share-card': shareProgressCard(); break;
     case 'del-hist':
       if (confirm('Delete this session from your history? (Levels and targets are not changed.)')) {
         state.history = state.history.filter(h => h.id !== +t.dataset.id);

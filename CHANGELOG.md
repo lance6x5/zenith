@@ -8,6 +8,11 @@ running version shows in the app's footer. Every commit is also listed in [COMMI
 Hand edits are released automatically: the autosync watcher adds a new patch version with a
 "Manual edits" section, or adds to today's one if it is still the latest.
 
+## [0.14.1] - 2026-12-03
+### Added
+- A Share progress button on Progress makes a picture of your totals, streak and badges, in your accent colour. It's drawn on your device: the system share sheet opens where it's available, otherwise the picture downloads.
+- Nothing is uploaded, and only the picture is shared, not your workout history.
+
 ## [0.14.0] - 2026-12-03
 ### Added
 - Set a time for a daily reminder in Settings > Daily reminder. It shows a notification at that time while Zenith is open, and an in-app message if notifications are off.
