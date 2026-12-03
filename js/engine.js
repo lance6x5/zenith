@@ -620,6 +620,25 @@ function weekStreak(state) {
   return streak;
 }
 
+/* Badges: achievements worked out from a person's history, so nothing extra is stored. */
+const BADGES = [
+  { id: 'first', name: 'First session', hint: 'Finish your first workout', icon: '🏁', test: (t) => t.sessions >= 1 },
+  { id: 'ten', name: '10 sessions', hint: 'Finish 10 workouts', icon: '🔟', test: (t) => t.sessions >= 10 },
+  { id: 'fifty', name: '50 sessions', hint: 'Finish 50 workouts', icon: '🏅', test: (t) => t.sessions >= 50 },
+  { id: 'hundred', name: '100 sessions', hint: 'Finish 100 workouts', icon: '💯', test: (t) => t.sessions >= 100 },
+  { id: 'reps1k', name: '1,000 reps', hint: 'Log 1,000 reps in total', icon: '💪', test: (t) => t.reps >= 1000 },
+  { id: 'reps10k', name: '10,000 reps', hint: 'Log 10,000 reps in total', icon: '🦾', test: (t) => t.reps >= 10000 },
+  { id: 'holds10', name: '10 minutes of holds', hint: 'Hold positions for 10 minutes in total', icon: '⏱️', test: (t) => t.seconds >= 600 },
+  { id: 'streak4', name: 'Four-week streak', hint: 'Train in four weeks running', icon: '🔥', test: (t, s) => weekStreak(s) >= 4 },
+  { id: 'streak12', name: 'Twelve-week streak', hint: 'Train in twelve weeks running', icon: '🌟', test: (t, s) => weekStreak(s) >= 12 },
+  { id: 'levelup', name: 'First level up', hint: 'Unlock your first harder move', icon: '🚀', test: (t, s) => TRACK_ORDER.some(k => (s.maxLevels[k] || 0) > 0) },
+  { id: 'topped', name: 'Top of a track', hint: 'Reach the hardest move in any track', icon: '👑', test: (t, s) => TRACK_ORDER.some(k => (s.maxLevels[k] || 0) >= TRACK_EX[k].length - 1) },
+];
+function badgesFor(state) {
+  const t = totals(state);
+  return BADGES.map(b => ({ id: b.id, name: b.name, hint: b.hint, icon: b.icon, earned: !!b.test(t, state) }));
+}
+
 function sessionsThisCalendarWeek(state) {
   const k = weekKey(new Date());
   return state.history.filter(h => weekKey(h.date) === k && h.kind !== 'mobility').length;

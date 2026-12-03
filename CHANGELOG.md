@@ -8,6 +8,11 @@ running version shows in the app's footer. Every commit is also listed in [COMMI
 Hand edits are released automatically: the autosync watcher adds a new patch version with a
 "Manual edits" section, or adds to today's one if it is still the latest.
 
+## [0.11.0] - 2026-12-03
+### Added
+- Eleven badges, worked out from each person's history: first session, 10, 50 and 100 sessions, 1,000 and 10,000 reps, 10 minutes of holds, four- and twelve-week streaks, a first level-up, and reaching the top of a track.
+- Locked badges show how to earn them. A new badge is announced after the workout, with a celebration.
+
 ## [0.10.3] - 2026-12-03
 ### Fixed
 - The ambient glow listed under 0.10.2 was left out of that release. It is included now.
