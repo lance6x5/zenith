@@ -491,6 +491,12 @@ body::before {
 @keyframes ambient { to { transform: translate3d(3%, -2%, 0) scale(1.04); } }
 @media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
 
+/* Then and now (Progress) */
+.then-now-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.then-now { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.tn-values { color: var(--muted); font-variant-numeric: tabular-nums; }
+.tn-values b { color: var(--text); }
+
 /* Weekly summary (Today) */
 .weekly { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
 

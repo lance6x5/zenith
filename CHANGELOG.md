@@ -8,6 +8,11 @@ running version shows in the app's footer. Every commit is also listed in [COMMI
 Hand edits are released automatically: the autosync watcher adds a new patch version with a
 "Manual edits" section, or adds to today's one if it is still the latest.
 
+## [0.12.1] - 2026-12-03
+### Added
+- Progress shows each benchmark's first retest against the latest, with the change in green or amber, so the progress is easy to see at a glance.
+- Shows only once a benchmark has at least two results.
+
 ## [0.12.0] - 2026-12-03
 ### Added
 - A Last 7 days card on Today: workouts, active and rest days, reps and minutes of holds, level-ups, and your next focus. It's worked out from your workout history, so it's always kept with it.

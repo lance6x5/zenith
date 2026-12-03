@@ -355,6 +355,29 @@ function planLine(e) {
     <span class="plan-name">${ex.name}</span><small>${fmtTarget(ex, e.sets, stat(state, ex.id).target)}</small></button>`;
 }
 
+/* Then and now: each benchmark's first result against the latest, with the change. */
+function thenAndNowCard() {
+  const rows = BENCHMARKS.map(b => {
+    const pts = state.benchmarks
+      .filter(x => x.values[b.id] !== undefined && x.values[b.id] !== null && x.values[b.id] !== '')
+      .map(x => Number(x.values[b.id]));
+    if (pts.length < 2) return null;
+    const first = pts[0], last = pts[pts.length - 1];
+    const diff = last - first;
+    const sign = diff > 0 ? '+' : '';
+    const unit = b.unit === 's' ? 's' : '';
+    const tone = diff > 0 ? 'good' : diff < 0 ? 'warn' : '';
+    return `<li class="then-now"><strong>${b.name}</strong>
+      <span class="tn-values">${first}${unit} <span class="arrow">→</span> <b>${last}${unit}</b></span>
+      <span class="pill ${tone}">${sign}${diff}${unit}</span></li>`;
+  }).filter(Boolean);
+  if (!rows.length) return '';
+  return `<section class="card">
+    <div class="card-head"><h3>Then and now</h3><small>first retest → latest</small></div>
+    <ul class="then-now-list">${rows.join('')}</ul>
+  </section>`;
+}
+
 /* Last seven days at a glance, with the next focus. */
 function weeklyCard() {
   const w = weeklySummary(state);
@@ -912,6 +935,8 @@ function viewProgress() {
     <div class="badge-grid">${badgesFor(state).map(b => `<div class="badge ${b.earned ? 'earned' : ''}" title="${b.hint}">
       <span class="b-ic" aria-hidden="true">${b.earned ? b.icon : '🔒'}</span><strong>${b.name}</strong><small>${b.earned ? 'Earned' : b.hint}</small></div>`).join('')}</div>
   </section>
+
+  ${thenAndNowCard()}
 
   <section class="row spread">
     <h2>Benchmarks</h2>
