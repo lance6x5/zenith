@@ -8,6 +8,11 @@ running version shows in the app's footer. Every commit is also listed in [COMMI
 Hand edits are released automatically: the autosync watcher adds a new patch version with a
 "Manual edits" section, or adds to today's one if it is still the latest.
 
+## [0.12.0] - 2026-12-03
+### Added
+- A Last 7 days card on Today: workouts, active and rest days, reps and minutes of holds, level-ups, and your next focus. It's worked out from your workout history, so it's always kept with it.
+- Works straight away for existing profiles, with no setup and nothing new stored.
+
 ## [0.11.1] - 2026-12-03
 ### Added
 - Each track in Skills now says what's next: the next move, or the move it's waiting on in another track. Tracks at the top say so.

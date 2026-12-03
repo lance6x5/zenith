@@ -639,6 +639,30 @@ function badgesFor(state) {
   return BADGES.map(b => ({ id: b.id, name: b.name, hint: b.hint, icon: b.icon, earned: !!b.test(t, state) }));
 }
 
+/* The last seven days, worked out from history (so it's always kept with the workouts). */
+function weeklySummary(state, now = new Date()) {
+  const since = now.getTime() - 7 * DAY;
+  const recent = state.history.filter(h => new Date(h.date).getTime() > since);
+  const days = new Set(recent.map(h => new Date(h.date).toDateString()));
+  let reps = 0, seconds = 0;
+  for (const h of recent) for (const e of h.entries) {
+    const sum = e.values.reduce((a, b) => a + b, 0);
+    if (e.type === 'hold') seconds += sum; else reps += sum;
+  }
+  const levelUps = recent.reduce((n, h) => n + (h.levelUps ? h.levelUps.length : 0), 0);
+  const focusTrack = TRACK_ORDER.filter(t => trackAccessible(state, t))
+    .sort((a, b) => (state.levels[a] || 0) - (state.levels[b] || 0))[0] || null;
+  return {
+    sessions: recent.length,
+    activeDays: days.size,
+    restDays: Math.max(0, 7 - days.size),
+    reps,
+    minutesHeld: Math.round(seconds / 60),
+    levelUps,
+    focus: focusTrack && { name: TRACKS[focusTrack].name, level: (state.levels[focusTrack] || 0) + 1, of: TRACK_EX[focusTrack].length },
+  };
+}
+
 function sessionsThisCalendarWeek(state) {
   const k = weekKey(new Date());
   return state.history.filter(h => weekKey(h.date) === k && h.kind !== 'mobility').length;
