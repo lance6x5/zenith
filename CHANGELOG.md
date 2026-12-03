@@ -8,6 +8,10 @@ running version shows in the app's footer. Every commit is also listed in [COMMI
 Hand edits are released automatically: the autosync watcher adds a new patch version with a
 "Manual edits" section, or adds to today's one if it is still the latest.
 
+## [0.11.1] - 2026-12-03
+### Added
+- Each track in Skills now says what's next: the next move, or the move it's waiting on in another track. Tracks at the top say so.
+
 ## [0.11.0] - 2026-12-03
 ### Added
 - Eleven badges, worked out from each person's history: first session, 10, 50 and 100 sessions, 1,000 and 10,000 reps, 10 minutes of holds, four- and twelve-week streaks, a first level-up, and reaching the top of a track.

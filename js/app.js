@@ -781,6 +781,17 @@ function viewPlan() {
 
 /* ---------- Skills (progression graph) ---------- */
 
+/* What's next on a track: the next move, or what it still needs (another track's move). */
+function nextUnlockLine(track, lvl) {
+  const nx = nextIndex(state, track, lvl);
+  if (nx === null) return 'Top of this track 🏆';
+  const next = exAt(track, nx);
+  const need = unmetPrereqs(state, next.id);
+  return need.length
+    ? `Next: ${next.name} · unlocks once you master ${need.map(c => EX[c].name).join(' and ')}`
+    : `Next: ${next.name}`;
+}
+
 function viewSkills() {
   const w = state.progress.week;
   const groups = ['push', 'pull', 'legs', 'core', 'mobility'];
@@ -814,6 +825,7 @@ function viewSkills() {
           <div class="row spread" style="flex:1"><div><div class="eyebrow">${T.label}</div><h3 style="margin-top:3px"><span class="chev">▸</span> ${T.name}</h3></div>${status}</div></div>
         <div class="row spread" style="margin-top:8px"><small>Now: <strong style="color:var(--text)">${EX[ids[lvl]].name}</strong> · target ${stat(state, ids[lvl]).target}${unitWord(EX[ids[lvl]])}</small><small>Level ${lvl + 1}/${ids.length}</small></div>
         <div class="segs" style="margin-top:6px">${segs}</div>
+        <small class="muted" style="display:block;margin-top:6px">${nextUnlockLine(track, lvl)}</small>
       </summary>
       <ul class="steps">${steps}</ul>
     </details>`;
