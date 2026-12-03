@@ -446,6 +446,23 @@ body.player-open .rest { display: none; }
 .pl-controls { display: flex; justify-content: center; gap: 22px; padding: 12px 0 18px; }
 .pl-controls button { width: 60px; height: 60px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 1.3rem; cursor: pointer; }
 
+/* Celebrations (js/fx.js): confetti-style burst and a set pop. Skipped for reduced motion. */
+.levelup { position: relative; }
+.fx-burst { position: absolute; left: 50%; top: 40%; width: 0; height: 0; pointer-events: none; z-index: 5; }
+.fx-burst i {
+  position: absolute; left: -4px; top: -4px; width: 8px; height: 12px; border-radius: 2px;
+  animation: fx-fly 1.2s cubic-bezier(.2,.7,.3,1) forwards; opacity: 0;
+}
+@keyframes fx-fly {
+  0% { transform: translate(0,0) rotate(0); opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translate(var(--dx), calc(var(--dy) + 120px)) rotate(var(--rot)); opacity: 0; }
+}
+.set.pop { animation: set-pop .45s ease-out; }
+@keyframes set-pop { 0% { transform: scale(1); } 40% { transform: scale(1.035); } 100% { transform: scale(1); } }
+
 @media (prefers-reduced-motion: reduce) {
+  .fx-burst { display: none; }
+  .set.pop { animation: none; }
   * { transition: none !important; }
 }
