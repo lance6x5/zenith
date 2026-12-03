@@ -61,6 +61,7 @@ function render() {
   applyTheme(state && state.profile);
   renderTop();
   if (!state) {
+    FormUI.close();
     $view.innerHTML = route() === 'new' ? viewOnboarding() : viewPicker();
     return;
   }
@@ -71,6 +72,7 @@ function render() {
   document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === r || (r === 'workout' && a.dataset.tab === 'today')));
   bindCharts($view);
   bindAnims($view);
+  FormUI.afterRender($view, r === 'workout');
 }
 
 function renderTop() {
@@ -303,6 +305,7 @@ function signIn(id) {
 
 function signOut(msg) {
   if (Player.open) Player.close();
+  FormUI.close();
   stopRest();
   closeModal();
   persist();
@@ -625,6 +628,7 @@ function exCard(e, i) {
       ${s.done ? rirChips(i, j, s) : ''}
     </div>`).join('');
 
+  const formKind = state.profile.formCheck ? Form.kindFor(ex) : null;
   return `<section class="card ex ${complete ? 'complete' : ''}">
     <div class="ex-top">
       <div class="ex-head">
@@ -641,6 +645,9 @@ function exCard(e, i) {
     </div>
     <div class="sets">${sets}</div>
     <div class="pain-row"><small>Joint discomfort?</small>${ex.joint_stress.map(j => `<button class="pain-chip ${e.pain.includes(j) ? 'on' : ''}" data-act="pain" data-i="${i}" data-j="${j}">${JOINTS[j]}</button>`).join('')}</div>
+    ${formKind ? `<div class="ex-actions">
+      <button class="btn sm ghost fc-open" data-act="form-check" data-ex="${ex.id}" aria-label="Open form check with the camera for ${esc(ex.name)}">Form check (camera)</button>
+    </div>` : ''}
     ${ex.track ? `<div class="ex-actions">
       <button class="btn sm ghost" data-act="easier" data-i="${i}" ${canEasier ? '' : 'disabled'}>↓ Too hard</button>
       <button class="btn sm ghost" data-act="harder" data-i="${i}" ${canHarder ? '' : 'disabled'}>↑ Too easy</button>
@@ -1182,6 +1189,7 @@ function viewSettings() {
     <label class="check-row" style="margin-top:6px"><input type="checkbox" data-setting="celebrate" ${p.celebrate !== false ? 'checked' : ''}><div><strong>Celebrations</strong><br><small>A burst of colour and a chime when you level up or top out a move</small></div></label>
     <label class="check-row" style="margin-top:6px"><input type="checkbox" data-setting="adaptiveRest" ${p.adaptiveRest !== false ? 'checked' : ''}><div><strong>Adaptive rest</strong><br><small>Rest 30 seconds longer after a hard set (1 rep or less in reserve), 15 seconds less after an easy one</small></div></label>
     <label class="check-row" style="margin-top:6px"><input type="checkbox" data-setting="tempo" ${p.tempo ? 'checked' : ''}><div><strong>Tempo cue</strong><br><small>Shows a slow 3-1-1 tempo under rep exercises, for controlled reps</small></div></label>
+    <label class="check-row" style="margin-top:6px"><input type="checkbox" data-setting="formCheck" ${p.formCheck ? 'checked' : ''}><div><strong>Form check (camera)</strong><br><small>Adds a Form check button to push-ups and squats. Your camera draws a skeleton and gives short cues. Video stays on this device and nothing is recorded. A coaching aid, not medical advice; side view works best.</small></div></label>
     <label class="check-row" style="margin-top:6px"><input type="checkbox" data-setting="animations" ${p.animations !== false ? 'checked' : ''}><div><strong>Animated exercise demos</strong><br><small>Turn off to show still figures instead</small></div></label>
   </section>
   <section class="card stack">
@@ -1267,6 +1275,7 @@ function onSetting(el) {
       if (p.reminder && 'Notification' in window && Notification.permission === 'default') Notification.requestPermission();
       break;
     case 'tempo': p.tempo = el.checked; break;
+    case 'formCheck': p.formCheck = el.checked; if (!el.checked) FormUI.close(); break;
     case 'theme': p.theme = el.value; break;
     case 'accent': p.accent = el.value; break;
     case 'voiceName': p.voiceName = el.value || null; persist(); Cue.say('Hi! This is how your coach will sound.', true); return;
@@ -1358,6 +1367,10 @@ document.addEventListener('click', ev => {
     case 'guided': if (!location.hash.includes('workout')) location.hash = '#/workout'; Player.launch(); break;
     case 'guided-set': Player.launch(queueIndexOf(i, j)); break;
     case 'set': markSet(i, j); break;
+    case 'form-check': FormUI.open(t.dataset.ex); break;
+    case 'form-start': FormUI.start(); break;
+    case 'form-stop': FormUI.stop(); break;
+    case 'form-close': FormUI.close(); break;
     case 'checkin': {
       state.checkins = state.checkins || {};
       const day = state.checkins[today()] || (state.checkins[today()] = {});
