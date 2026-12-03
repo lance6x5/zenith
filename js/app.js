@@ -544,6 +544,7 @@ function exCard(e, i) {
         <div class="ex-name">${ex.name}</div>
         <div class="ex-meta">Target <strong>${e.target}${unitWord(ex)}</strong>${ex.target.perSide ? ' / side' : ''} × ${e.sets.length} · range ${ex.target.min}–${ex.target.max} · rest ${e.block === 'superset' ? 'after pair' : restFor(ex) + 's'}</div>
         <div class="ex-meta">${last ? `Last time: ${last.values.map((v, k) => fmtValue(v, ex.type) + (last.rir[k] != null ? ` @${last.rir[k]}` : '')).join(', ')}` : 'First time at this level'}</div>
+        ${state.profile.tempo && ex.type !== 'hold' ? '<div class="ex-meta tempo">Tempo 3‑1‑1: lower over 3 seconds, pause 1, lift in 1.</div>' : ''}
       </div>
       </div>
       <button class="icon-btn" data-act="info" data-ex="${ex.id}" aria-label="How to do ${esc(ex.name)}">i</button>
@@ -606,6 +607,14 @@ function viewWorkout() {
 
   <button class="btn lg block" data-act="finish">Finish workout</button>
   <button class="btn ghost block" data-act="discard">Discard workout</button>`;
+}
+
+/* Harder set (1 rep or less in reserve): rest a bit longer. Easy set (3+ in reserve): a bit shorter. */
+function restAdjustment(rir) {
+  if (rir === null || rir === undefined) return 0;
+  if (rir <= 1) return 30;
+  if (rir >= 3) return -15;
+  return 0;
 }
 
 function restAfter(i) {
@@ -1081,6 +1090,8 @@ function viewSettings() {
     <label class="check-row"><input type="checkbox" data-setting="voice" ${p.voice ? 'checked' : ''}><div><strong>Voice cues</strong><br><small>Announces each exercise, set, target and rest</small></div></label>
     ${voiceSettings(p)}
     <label class="check-row" style="margin-top:6px"><input type="checkbox" data-setting="celebrate" ${p.celebrate !== false ? 'checked' : ''}><div><strong>Celebrations</strong><br><small>A burst of colour and a chime when you level up or top out a move</small></div></label>
+    <label class="check-row" style="margin-top:6px"><input type="checkbox" data-setting="adaptiveRest" ${p.adaptiveRest !== false ? 'checked' : ''}><div><strong>Adaptive rest</strong><br><small>Rest 30 seconds longer after a hard set (1 rep or less in reserve), 15 seconds less after an easy one</small></div></label>
+    <label class="check-row" style="margin-top:6px"><input type="checkbox" data-setting="tempo" ${p.tempo ? 'checked' : ''}><div><strong>Tempo cue</strong><br><small>Shows a slow 3-1-1 tempo under rep exercises, for controlled reps</small></div></label>
     <label class="check-row" style="margin-top:6px"><input type="checkbox" data-setting="animations" ${p.animations !== false ? 'checked' : ''}><div><strong>Animated exercise demos</strong><br><small>Turn off to show still figures instead</small></div></label>
   </section>
   <section class="card stack">
@@ -1152,6 +1163,8 @@ function onSetting(el) {
     case 'voice': p.voice = el.checked; break;
     case 'animations': p.animations = el.checked; break;
     case 'celebrate': p.celebrate = el.checked; break;
+    case 'adaptiveRest': p.adaptiveRest = el.checked; break;
+    case 'tempo': p.tempo = el.checked; break;
     case 'theme': p.theme = el.value; break;
     case 'accent': p.accent = el.value; break;
     case 'voiceName': p.voiceName = el.value || null; persist(); Cue.say('Hi! This is how your coach will sound.', true); return;
@@ -1247,6 +1260,11 @@ document.addEventListener('click', ev => {
       const s = state.active.entries[i].sets[j];
       s.rir = s.rir === +t.dataset.v ? null : +t.dataset.v;
       persist(); render();
+      // A rest already running? Adjust it to how hard the set was.
+      if (rest.iv && state.profile.adaptiveRest !== false && Date.now() < rest.end) {
+        const delta = restAdjustment(s.rir);
+        if (delta) { rest.end = Math.max(rest.end + delta * 1000, Date.now() + 10000); tickRest(); }
+      }
       break;
     }
     case 'pain': {

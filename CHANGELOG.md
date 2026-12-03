@@ -8,6 +8,11 @@ running version shows in the app's footer. Every commit is also listed in [COMMI
 Hand edits are released automatically: the autosync watcher adds a new patch version with a
 "Manual edits" section, or adds to today's one if it is still the latest.
 
+## [0.13.0] - 2026-12-03
+### Added
+- Adaptive rest: after a hard set (one rep or less in reserve) the rest is 30 seconds longer; after an easy set (three or more in reserve) it's 15 seconds shorter. If the rest is already running, it adjusts as you log the effort.
+- Tempo cue: an optional slow 3-1-1 tempo line under rep exercises, for controlled reps. Both are switched on in Settings > Workout player.
+
 ## [0.12.1] - 2026-12-03
 ### Added
 - Progress shows each benchmark's first retest against the latest, with the change in green or amber, so the progress is easy to see at a glance.
