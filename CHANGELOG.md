@@ -12,6 +12,10 @@ Hand edits are released automatically: the autosync watcher adds a new patch ver
 ### Added
 - Light or dark theme and five accent colours, chosen per person in Settings > Look & feel. Each person's look follows them, so the kiosk can show different colours for each person.
 
+## [0.10.2] - 2026-12-03
+### Added
+- A slow, soft glow in your accent colour drifts behind each screen. Turned off automatically when reduced motion is on in your device settings.
+
 ## [0.10.0] - 2026-12-03
 ### Added
 - **Celebrations.** Levelling up or topping out a move now bursts into colour with a soft chime,
