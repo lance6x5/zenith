@@ -355,6 +355,24 @@ function planLine(e) {
     <span class="plan-name">${ex.name}</span><small>${fmtTarget(ex, e.sets, stat(state, ex.id).target)}</small></button>`;
 }
 
+/* Last seven days at a glance, with the next focus. */
+function weeklyCard() {
+  const w = weeklySummary(state);
+  if (!w.sessions && !w.reps && !w.minutesHeld) {
+    return `<section class="card"><div class="card-head"><h3>This week</h3></div><p class="sub">Your weekly summary appears here after your first workout.</p></section>`;
+  }
+  const s = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  return `<section class="card">
+    <div class="card-head"><h3>Last 7 days</h3><small>${s(w.activeDays, 'active day', 'active days')} · ${s(w.restDays, 'rest day', 'rest days')}</small></div>
+    <ul class="weekly">
+      <li><strong>${s(w.sessions, 'workout', 'workouts')}</strong> finished</li>
+      <li><strong>${w.reps.toLocaleString()}</strong> reps${w.minutesHeld ? ` and <strong>${w.minutesHeld}</strong> minutes of holds` : ''}</li>
+      ${w.levelUps ? `<li><strong>${s(w.levelUps, 'level up', 'level ups')}</strong> 🚀</li>` : ''}
+      ${w.focus ? `<li>Next focus: <strong>${w.focus.name}</strong> (level ${w.focus.level} of ${w.focus.of})</li>` : ''}
+    </ul>
+  </section>`;
+}
+
 function viewToday() {
   const p = state.progress;
   const phase = phaseForWeek(p.week);
@@ -432,6 +450,8 @@ function viewToday() {
     <div class="stat"><b>${t.sessions}</b><span>total sessions</span></div>
     <div class="stat"><b>${t.reps.toLocaleString()}</b><span>total reps</span></div>
   </section>
+
+  ${weeklyCard()}
 
   <section class="card">
     <div class="card-head"><h3>Phase ${phase.id} milestones</h3><a href="#/plan" class="btn link">See roadmap →</a></div>

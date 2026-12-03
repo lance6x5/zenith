@@ -491,6 +491,9 @@ body::before {
 @keyframes ambient { to { transform: translate3d(3%, -2%, 0) scale(1.04); } }
 @media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
 
+/* Weekly summary (Today) */
+.weekly { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+
 /* Badges (Progress) */
 .badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
 .badge { display: grid; gap: 4px; justify-items: start; padding: 12px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface-2); opacity: .6; }
