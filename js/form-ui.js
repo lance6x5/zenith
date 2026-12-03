@@ -5,9 +5,12 @@
    sign-out, leaving the workout, or when the app goes to the background. */
 
 const FormUI = (() => {
-  const BUNDLE = 'vendor/mediapipe/vision_bundle.mjs'; // paths are relative to index.html
-  const WASM = 'vendor/mediapipe/wasm';
-  const MODEL = 'models/pose_landmarker_lite.task';
+  // Paths are relative to the app folder (index.html). Resolved against the page, not this script:
+  // a dynamic import() in a classic script resolves against the script's own folder (js/).
+  const appUrl = p => new URL(p, document.baseURI).href;
+  const BUNDLE = appUrl('vendor/mediapipe/vision_bundle.mjs');
+  const WASM = appUrl('vendor/mediapipe/wasm');
+  const MODEL = appUrl('models/pose_landmarker_lite.task');
   const NO_CUE = 'No cue right now.';
   const NOT_VISIBLE = "I can't see your whole body. Step back so your head and feet are in view.";
   const HINT_SIDE = 'For best results, turn so the camera sees you from the side.';
@@ -180,7 +183,7 @@ const FormUI = (() => {
         video: { facingMode: s.facing, width: { ideal: 640 }, height: { ideal: 480 } },
         audio: false
       });
-      if (session !== s) { stream.getTracks().forEach(t => t.stop()); return; }
+      if (session !== s || document.hidden) { stream.getTracks().forEach(t => t.stop()); return; }
       s.stream = stream;
       s.video.srcObject = stream;
       s.video.play().catch(() => {});
@@ -310,5 +313,5 @@ const FormUI = (() => {
     }
   });
 
-  return { open, start, stop, close, afterRender, isOpen: () => !!session, errorText };
+  return { open, start, stop, close, afterRender, isOpen: () => !!session };
 })();

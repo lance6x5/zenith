@@ -8,6 +8,13 @@ running version shows in the app's footer. Every commit is also listed in [COMMI
 Hand edits are released automatically: the autosync watcher adds a new patch version with a
 "Manual edits" section, or adds to today's one if it is still the latest.
 
+## [0.15.0] - 2026-12-03
+### Added
+- Form check is optional and off by default. Turn it on in Settings > Workout player, then tap Form check on a push-up or squat during a workout.
+- Video stays on this device: frames are analysed in memory and nothing is recorded, stored or sent anywhere. The camera starts only when you press Start and stops when you press Stop, close the panel or leave the workout.
+- It's a coaching aid, not medical advice. Accuracy depends on the camera angle, and a side view works best.
+- The cues are starting values that haven't been tested on real people yet.
+
 ## [0.14.3] - 2026-12-03
 ### Manual edits
 - 14:51 - edited `js/form.js`, `tests/`
