@@ -8,6 +8,10 @@ running version shows in the app's footer. Every commit is also listed in [COMMI
 Hand edits are released automatically: the autosync watcher adds a new patch version with a
 "Manual edits" section, or adds to today's one if it is still the latest.
 
+## [0.10.1] - 2026-12-03
+### Added
+- Light or dark theme and five accent colours, chosen per person in Settings > Look & feel. Each person's look follows them, so the kiosk can show different colours for each person.
+
 ## [0.10.0] - 2026-12-03
 ### Added
 - **Celebrations.** Levelling up or topping out a move now bursts into colour with a soft chime,
