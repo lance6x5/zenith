@@ -597,17 +597,20 @@ function finishWorkout(skipConfirm) {
   if (!a.entries.some(e => e.sets.some(s => s.done))) { toast('Log at least one set first — or discard the workout.'); return; }
   if (left && !skipConfirm && !confirm(`${left} set${left > 1 ? 's are' : ' is'} not marked done. Finish anyway?`)) return;
   stopRest();
+  const earlier = new Set(badgesFor(state).filter(b => b.earned).map(b => b.id));
   const res = finishSession(state);
   persist();
   location.hash = '#/today';
   render();
   showSummary(res);
-  celebrate(res);
+  const fresh = badgesFor(state).filter(b => b.earned && !earlier.has(b.id));
+  celebrate(res, fresh);
+  if (fresh.length) toast('🏅 New badge: ' + fresh.map(b => b.name).join(', '), 4000);
 }
 
 /* Celebrate level-ups after the summary opens. Text already says what happened. */
-function celebrate(res) {
-  if (state.profile.celebrate === false || !(res.levelUps.length || res.mastered.length)) return;
+function celebrate(res, fresh = []) {
+  if (state.profile.celebrate === false || !(res.levelUps.length || res.mastered.length || fresh.length)) return;
   setTimeout(() => {
     const target = $modalBody.querySelector('.levelup') || $modalBody;
     Fx.burst(target);
@@ -870,6 +873,12 @@ function viewProgress() {
     <div class="stat"><b>${t.reps.toLocaleString()}</b><span>reps logged</span></div>
     <div class="stat"><b>${Math.round(t.seconds / 60)}</b><span>minutes of holds</span></div>
     <div class="stat"><b>${weekStreak(state)}</b><span>week streak</span></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h3>Badges</h3><small>${badgesFor(state).filter(b => b.earned).length} of ${BADGES.length} earned</small></div>
+    <div class="badge-grid">${badgesFor(state).map(b => `<div class="badge ${b.earned ? 'earned' : ''}" title="${b.hint}">
+      <span class="b-ic" aria-hidden="true">${b.earned ? b.icon : '🔒'}</span><strong>${b.name}</strong><small>${b.earned ? 'Earned' : b.hint}</small></div>`).join('')}</div>
   </section>
 
   <section class="row spread">
