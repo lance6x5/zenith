@@ -571,6 +571,9 @@ function markSet(i, j) {
   s.done = !s.done;
   persist();
   render();
+  if (s.done && state.profile.celebrate !== false) {
+    Fx.pop(document.querySelector(`[data-act="set"][data-i="${i}"][data-j="${j}"]`)?.closest('.set'));
+  }
   if (s.done) {
     const lastSet = i === state.active.entries.length - 1 && e.sets.every(x => x.done);
     if (!lastSet) startRest(restAfter(i));
@@ -588,6 +591,17 @@ function finishWorkout(skipConfirm) {
   location.hash = '#/today';
   render();
   showSummary(res);
+  celebrate(res);
+}
+
+/* Celebrate level-ups after the summary opens. Text already says what happened. */
+function celebrate(res) {
+  if (state.profile.celebrate === false || !(res.levelUps.length || res.mastered.length)) return;
+  setTimeout(() => {
+    const target = $modalBody.querySelector('.levelup') || $modalBody;
+    Fx.burst(target);
+    Fx.chime(state.profile.sound !== false);
+  }, 150);
 }
 
 function showSummary(res) {
@@ -989,6 +1003,7 @@ function viewSettings() {
     <label class="check-row"><input type="checkbox" data-setting="sound" ${p.sound ? 'checked' : ''}><div><strong>Sound & vibration</strong><br><small>Countdown beeps, "go" and "done" tones, haptic buzz on phones</small></div></label>
     <label class="check-row"><input type="checkbox" data-setting="voice" ${p.voice ? 'checked' : ''}><div><strong>Voice cues</strong><br><small>Announces each exercise, set, target and rest</small></div></label>
     ${voiceSettings(p)}
+    <label class="check-row" style="margin-top:6px"><input type="checkbox" data-setting="celebrate" ${p.celebrate !== false ? 'checked' : ''}><div><strong>Celebrations</strong><br><small>A burst of colour and a chime when you level up or top out a move</small></div></label>
     <label class="check-row" style="margin-top:6px"><input type="checkbox" data-setting="animations" ${p.animations !== false ? 'checked' : ''}><div><strong>Animated exercise demos</strong><br><small>Turn off to show still figures instead</small></div></label>
   </section>
   <section class="card stack">
@@ -1054,6 +1069,7 @@ function onSetting(el) {
     case 'sound': p.sound = el.checked; break;
     case 'voice': p.voice = el.checked; break;
     case 'animations': p.animations = el.checked; break;
+    case 'celebrate': p.celebrate = el.checked; break;
     case 'voiceName': p.voiceName = el.value || null; persist(); Cue.say('Hi! This is how your coach will sound.', true); return;
     case 'voiceRate': p.voiceRate = parseFloat(el.value); persist(); Cue.say('Rest sixty seconds. Up next, push-ups.', true); return;
     case 'eq': p.equipment[el.dataset.eq] = el.checked; p.setup = setupFor(p.equipment); break;

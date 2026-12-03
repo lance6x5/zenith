@@ -8,6 +8,12 @@ running version shows in the app's footer. Every commit is also listed in [COMMI
 Hand edits are released automatically: the autosync watcher adds a new patch version with a
 "Manual edits" section, or adds to today's one if it is still the latest.
 
+## [0.10.0] - 2026-12-03
+### Added
+- **Celebrations.** Levelling up or topping out a move now bursts into colour with a soft chime,
+  and a ticked-off set gives a small pop. Turn it off with *Celebrations* in Settings › Workout player.
+  Reduced-motion settings skip the animation, and the text always says what happened.
+
 ## [0.9.2] - 2026-12-01
 ### Changed
 - The public site repo (`lance6x5/zenith`) now includes this changelog, and its README links to it,
