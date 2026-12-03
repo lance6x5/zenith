@@ -1571,6 +1571,15 @@ setInterval(() => {
   toast(body, 5000);
 }, 20000);
 
+/* Connection status: workouts, progress and demos all work offline; only the online voices need a connection. */
+function syncConnection() {
+  const net = document.getElementById('net');
+  if (net) net.hidden = navigator.onLine !== false;
+}
+window.addEventListener('online', syncConnection);
+window.addEventListener('offline', syncConnection);
+syncConnection();
+
 // Offline + install support when served over http(s) (GitHub Pages, serve.py); skipped on file://.
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   navigator.serviceWorker.register('sw.js')
