@@ -446,6 +446,19 @@ body.player-open .rest { display: none; }
 .pl-controls { display: flex; justify-content: center; gap: 22px; padding: 12px 0 18px; }
 .pl-controls button { width: 60px; height: 60px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 1.3rem; cursor: pointer; }
 
+/* Light theme (Settings › Look & feel). The accent colour is set per person (applyTheme in app.js). */
+:root[data-theme="light"] {
+  --bg: #f4f4f1;
+  --surface: #ffffff;
+  --surface-2: #ecebe6;
+  --line: #d9d8d0;
+  --text: #16161a;
+  --muted: #5f5e57;
+  --good-soft: rgba(25, 158, 112, 0.14);
+  --warn-soft: rgba(201, 133, 0, 0.14);
+}
+:root[data-theme="light"] .chip.swatch input:checked + span { border-color: #16161a; }
+
 /* Celebrations (js/fx.js): confetti-style burst and a set pop. Skipped for reduced motion. */
 .levelup { position: relative; }
 .fx-burst { position: absolute; left: 50%; top: 40%; width: 0; height: 0; pointer-events: none; z-index: 5; }

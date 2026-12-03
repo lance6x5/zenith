@@ -46,8 +46,19 @@ function companyFooter() {
 
 /* ---------- Render ---------- */
 
+/* Each person picks a light or dark look and an accent colour. Signed out: the defaults. */
+const ACCENTS = { blue: '#3987e5', gold: '#f2c45a', green: '#199e70', coral: '#e0655b', violet: '#8b6cf0' };
+function applyTheme(p) {
+  const root = document.documentElement;
+  root.dataset.theme = p && p.theme === 'light' ? 'light' : 'dark';
+  root.style.setProperty('--accent', ACCENTS[p && p.accent] || ACCENTS.blue);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', root.dataset.theme === 'light' ? '#f4f4f1' : '#0f0f0e');
+}
+
 function render() {
   document.body.classList.toggle('signed-out', !state);
+  applyTheme(state && state.profile);
   renderTop();
   if (!state) {
     $view.innerHTML = route() === 'new' ? viewOnboarding() : viewPicker();
@@ -1007,6 +1018,11 @@ function viewSettings() {
     <label class="check-row" style="margin-top:6px"><input type="checkbox" data-setting="animations" ${p.animations !== false ? 'checked' : ''}><div><strong>Animated exercise demos</strong><br><small>Turn off to show still figures instead</small></div></label>
   </section>
   <section class="card stack">
+    <h2>Look &amp; feel</h2>
+    <div class="field"><span>Theme</span><div class="chips">${['dark', 'light'].map(v => `<label class="chip"><input type="radio" name="theme-setting" value="${v}" data-setting="theme" ${(p.theme || 'dark') === v ? 'checked' : ''}><span>${v === 'dark' ? 'Dark' : 'Light'}</span></label>`).join('')}</div></div>
+    <div class="field"><span>Accent colour</span><div class="chips">${Object.keys(ACCENTS).map(v => `<label class="chip swatch" title="${v}"><input type="radio" name="accent-setting" value="${v}" data-setting="accent" ${(p.accent || 'blue') === v ? 'checked' : ''}><span style="background:${ACCENTS[v]}"><span class="sr">${v}</span></span></label>`).join('')}</div></div>
+  </section>
+  <section class="card stack">
     <h2>Body</h2>
     <div class="field"><span>Units</span><div class="chips">${units}</div></div>
     <label class="field"><span>Height (${lenUnit})</span><input type="number" step="0.5" min="0" inputmode="decimal" data-setting="height" value="${p.height ? toDisplay(p.height, { kind: 'length' }, p.units) : ''}" style="max-width:160px"><small>Used for BMI on the Body tab.</small></label>
@@ -1070,13 +1086,15 @@ function onSetting(el) {
     case 'voice': p.voice = el.checked; break;
     case 'animations': p.animations = el.checked; break;
     case 'celebrate': p.celebrate = el.checked; break;
+    case 'theme': p.theme = el.value; break;
+    case 'accent': p.accent = el.value; break;
     case 'voiceName': p.voiceName = el.value || null; persist(); Cue.say('Hi! This is how your coach will sound.', true); return;
     case 'voiceRate': p.voiceRate = parseFloat(el.value); persist(); Cue.say('Rest sixty seconds. Up next, push-ups.', true); return;
     case 'eq': p.equipment[el.dataset.eq] = el.checked; p.setup = setupFor(p.equipment); break;
     case 'setup': p.setup = el.value; p.equipment = { ...SETUPS[el.value].equipment }; break;
   }
   persist();
-  if (['color', 'units', 'animations', 'setup', 'eq'].includes(el.dataset.setting)) render();
+  if (['color', 'units', 'animations', 'setup', 'eq', 'theme', 'accent'].includes(el.dataset.setting)) render();
   toast('Saved');
 }
 
