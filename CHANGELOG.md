@@ -8,6 +8,25 @@ running version shows in the app's footer. Every commit is also listed in [COMMI
 Hand edits are released automatically: the autosync watcher adds a new patch version with a
 "Manual edits" section, or adds to today's one if it is still the latest.
 
+## [0.16.0] - 2026-12-11
+### Changed
+- A new look, drawn from the sports-programme design of the early 1970s: a white page (deep navy at night) with five pastel stripes. Each movement family has its own colour, the same everywhere: push light blue, pull green, legs orange, core silver, mobility light green. Programme phases take the stripe colours too.
+- Every exercise family has a pictogram: a simple figure drawn on a 45-degree grid, shown on its colour tile in Today, Skills, the workout and the exercise details. All emoji and symbol icons are replaced by one consistent set of line icons.
+- The animated demos use the same figure style: an ink figure with a separate round head, the far arm and leg in the family's colour, on a tinted square.
+- One typeface, Sen, stored with the app, so it looks the same on every device and works offline.
+- Today puts the start button straight under the session name, so it's on screen without scrolling on a phone. The week and phase show as a large number with the whole programme drawn as a row of phase stripes, marking where you are.
+- On a wide screen the tabs become a side bar and Today splits into two columns: the session on the left, your numbers, check-in and milestones on the right.
+- The light theme is fixed: text and demo figures were too faint to read before. Both themes now pass the contrast checks for text and controls.
+- Theme now has an Automatic option that follows your device. New people start on Automatic; existing choices are kept. The sign-in screen follows your device.
+- Accent colours are now the stripe colours (blue, orange, green, silver, light green). Your saved choice carries over.
+- Clearer wording: reps in reserve is explained where you log it ("Left in the tank"), and Too hard / Too easy say what they do.
+- Messages appear at the bottom of the screen, near your thumb, and are read out by screen readers. Dialogs move keyboard focus inside and give it back when closed, and the PIN pad says when a PIN doesn't match.
+- Every button and chip is at least 44 pixels tall for easier tapping.
+### Added
+- Training calendar on Progress: the last twelve weeks, one square per day, coloured by strength or mobility sessions. It's worked out from your history, so it works straight away.
+- Keyboard shortcuts in the hands-free player: Space to pause, arrow keys to step, + and − to count reps, Enter for the main button, 0 to 4 to log reps in reserve, Esc to leave. Handy on a kiosk with a keyboard.
+- Tooling: the commit log lists earlier commits under their current wording; session hooks and sync tooling use neutral names.
+
 ## [0.15.1] - 2026-12-03
 ### Manual edits
 - 17:47 - edited `tools/sync.ps1`
@@ -143,16 +162,16 @@ Hand edits are released automatically: the autosync watcher adds a new patch ver
 - The app is now **Zenith** ("Zero to Zenith"): gradient wordmark and summit-peak logo in the header,
   a branded sign-in screen, an SVG favicon, renamed launchers and server, `zenith-` backup file names,
   and a "one step closer to the zenith" sign-off after each session. Saved data is unaffected.
-  (Briefly branded "R2Z · Zenith"; that name was dropped.)
+  (It briefly carried a longer working name, since dropped.)
 ### Added
 - Company branding: the silver Ag 47 periodic-table tile and copyright footer on the sign-in,
   onboarding and Settings screens, copyright headers in the source files, author/copyright page
-  metadata, and a proprietary `LICENSE` (All rights reserved). (Briefly "Rajata Labs", then
-  "Aurelian Labs", then "Argentum Labs".)
+  metadata, and a proprietary `LICENSE` (All rights reserved). (The company name changed a few
+  times before settling.)
 
 ## [0.6.0] - 2026-11-26
 ### Added
-- Git sync: automatic commit + push for Claude's changes (Claude Code hook) and for manual edits
+- Git sync: automatic commit + push for assisted sessions (a session hook) and for manual edits
   (background watcher, `tools/autosync.ps1`), with this changelog and an auto-generated commit log.
 
 ## [0.5.3] - 2026-11-26
@@ -227,6 +246,7 @@ Hand edits are released automatically: the autosync watcher adds a new patch ver
 - 104-week, 8-phase calisthenics program with 14 progression ladders, workout logging, rest timer,
   level-ups, benchmarks with charts, roadmap and settings.
 
+[0.16.0]: https://github.com/lance6x5/calisthenics-2-year-program/compare/v0.15.1...v0.16.0
 [0.15.1]: https://github.com/lance6x5/calisthenics-2-year-program/compare/v0.15.0...v0.15.1
 [0.14.3]: https://github.com/lance6x5/calisthenics-2-year-program/compare/v0.14.2...v0.14.3
 [0.9.1]: https://github.com/lance6x5/calisthenics-2-year-program/compare/v0.9.0...v0.9.1

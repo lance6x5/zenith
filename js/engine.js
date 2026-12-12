@@ -257,7 +257,7 @@ function resolveSlot(state, track, used, notes) {
 
   if (!trackAccessible(state, track)) {
     const blocker = EX[unmetPrereqs(state, ex.id)[0]];
-    notes.push(`🔒 ${T.name} unlocks when you master ${blocker.name}.`);
+    notes.push(`${T.name} unlocks when you master ${blocker.name}.`);
     if (!used.has(blocker.track) && trackAccessible(state, blocker.track)) {
       notes.push(`Extra ${TRACKS[blocker.track].name.toLowerCase()} work instead.`);
       return resolveSlot(state, blocker.track, used, notes);
@@ -623,17 +623,17 @@ function weekStreak(state) {
 
 /* Badges: achievements worked out from a person's history, so nothing extra is stored. */
 const BADGES = [
-  { id: 'first', name: 'First session', hint: 'Finish your first workout', icon: '🏁', test: (t) => t.sessions >= 1 },
-  { id: 'ten', name: '10 sessions', hint: 'Finish 10 workouts', icon: '🔟', test: (t) => t.sessions >= 10 },
-  { id: 'fifty', name: '50 sessions', hint: 'Finish 50 workouts', icon: '🏅', test: (t) => t.sessions >= 50 },
-  { id: 'hundred', name: '100 sessions', hint: 'Finish 100 workouts', icon: '💯', test: (t) => t.sessions >= 100 },
-  { id: 'reps1k', name: '1,000 reps', hint: 'Log 1,000 reps in total', icon: '💪', test: (t) => t.reps >= 1000 },
-  { id: 'reps10k', name: '10,000 reps', hint: 'Log 10,000 reps in total', icon: '🦾', test: (t) => t.reps >= 10000 },
-  { id: 'holds10', name: '10 minutes of holds', hint: 'Hold positions for 10 minutes in total', icon: '⏱️', test: (t) => t.seconds >= 600 },
-  { id: 'streak4', name: 'Four-week streak', hint: 'Train in four weeks running', icon: '🔥', test: (t, s) => weekStreak(s) >= 4 },
-  { id: 'streak12', name: 'Twelve-week streak', hint: 'Train in twelve weeks running', icon: '🌟', test: (t, s) => weekStreak(s) >= 12 },
-  { id: 'levelup', name: 'First level up', hint: 'Unlock your first harder move', icon: '🚀', test: (t, s) => TRACK_ORDER.some(k => (s.maxLevels[k] || 0) > 0) },
-  { id: 'topped', name: 'Top of a track', hint: 'Reach the hardest move in any track', icon: '👑', test: (t, s) => TRACK_ORDER.some(k => (s.maxLevels[k] || 0) >= TRACK_EX[k].length - 1) },
+  { id: 'first', name: 'First session', hint: 'Finish your first workout', icon: 'flag', test: (t) => t.sessions >= 1 },
+  { id: 'ten', name: '10 sessions', hint: 'Finish 10 workouts', icon: '10', test: (t) => t.sessions >= 10 },
+  { id: 'fifty', name: '50 sessions', hint: 'Finish 50 workouts', icon: '50', test: (t) => t.sessions >= 50 },
+  { id: 'hundred', name: '100 sessions', hint: 'Finish 100 workouts', icon: '100', test: (t) => t.sessions >= 100 },
+  { id: 'reps1k', name: '1,000 reps', hint: 'Log 1,000 reps in total', icon: '1k', test: (t) => t.reps >= 1000 },
+  { id: 'reps10k', name: '10,000 reps', hint: 'Log 10,000 reps in total', icon: '10k', test: (t) => t.reps >= 10000 },
+  { id: 'holds10', name: '10 minutes of holds', hint: 'Hold positions for 10 minutes in total', icon: 'timer', test: (t) => t.seconds >= 600 },
+  { id: 'streak4', name: 'Four-week streak', hint: 'Train in four weeks running', icon: 'streak', test: (t, s) => weekStreak(s) >= 4 },
+  { id: 'streak12', name: 'Twelve-week streak', hint: 'Train in twelve weeks running', icon: '12w', test: (t, s) => weekStreak(s) >= 12 },
+  { id: 'levelup', name: 'First level up', hint: 'Unlock your first harder move', icon: 'up', test: (t, s) => TRACK_ORDER.some(k => (s.maxLevels[k] || 0) > 0) },
+  { id: 'topped', name: 'Top of a track', hint: 'Reach the hardest move in any track', icon: 'peak', test: (t, s) => TRACK_ORDER.some(k => (s.maxLevels[k] || 0) >= TRACK_EX[k].length - 1) },
 ];
 function badgesFor(state) {
   const t = totals(state);

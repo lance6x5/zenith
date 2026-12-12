@@ -5,7 +5,7 @@
      [x, y]                 an IK target (hand/foot stays planted there; elbow/knee solved),
      {to:[x,y], via:[x,y]}  IK target, choosing the elbow/knee side closest to `via`,
      {fk:[a1, a2]}          absolute segment angles (deg, SVG: 0 = right, 90 = down),
-     {rfk:[r1, r2]}         angles relative to the torso: 0 = toward the head, 90 = chest side, 180 = toward the hips.
+     {rfk:[a1, a2]}         angles relative to the torso: 0 = toward the head, 90 = chest side, 180 = toward the hips.
    Between keyframes, hip/torso/targets are interpolated and the IK is re-solved every frame,
    so contact points stay fixed (hands don't slide during a push-up). Facing right; f = 1 means chest-side is +90° from torso. */
 
@@ -716,7 +716,7 @@ function buildFigure(svg) {
     farArm: [mk('a-far a-ua'), mk('a-far a-fa')],
     torso: mk('a-torso'),
     neck: mk('a-neck'),
-    head: el('circle', { class: 'a-head', r: SEG.head }, g),
+    head: el('circle', { class: 'a-head', r: SEG.head - 1.5 }, g), // a little smaller, so the head sits apart from the body
     nearLeg: [mk('a-th'), mk('a-sh'), mk('a-foot')],
     nearArm: [mk('a-ua'), mk('a-fa')],
     towel: null,
@@ -758,7 +758,7 @@ const LIVE = new Set();
 
 /* mode 'hold' = show only the final held position (used while the person is actually holding). */
 function animHTML(id, cls = '', label, mode = '') {
-  return id && ANIM[id] ? `<div class="anim ${cls}" data-anim="${id}" ${mode ? `data-mode="${mode}"` : ''} role="img" aria-label="Animation of ${esc(label || EX[id]?.name || id)}"></div>` : '';
+  return id && ANIM[id] ? `<div class="anim ${cls}" data-anim="${id}" data-cat="${EX[id]?.movement_pattern || 'mobility'}" ${mode ? `data-mode="${mode}"` : ''} role="img" aria-label="Animation of ${esc(label || EX[id]?.name || id)}"></div>` : '';
 }
 
 function holdOnly(c) {

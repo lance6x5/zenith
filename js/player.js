@@ -154,7 +154,12 @@ const Player = {
     this.q = buildQueue(state.active);
     this.idx = Math.min(startIdx ?? state.active.playerIdx ?? 0, Math.max(0, this.q.length - 1));
     this.open = true;
-    document.getElementById('player').hidden = false;
+    const el = document.getElementById('player');
+    el.hidden = false;
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-modal', 'true');
+    el.setAttribute('aria-label', 'Hands-free workout');
+    this.returnFocus = document.activeElement;
     document.body.classList.add('player-open');
     stopRest();
     this.requestWake();
@@ -172,6 +177,34 @@ const Player = {
     document.body.classList.remove('player-open');
     this.wake?.release?.(); this.wake = null;
     render();
+    const back = document.querySelector('[data-act="guided"], [data-act="start-guided"]');
+    (this.returnFocus?.isConnected ? this.returnFocus : back)?.focus({ preventScroll: true });
+  },
+
+  /* Keyboard shortcuts for a kiosk keyboard or a laptop: Space pauses, arrows step, + and − count reps,
+     Enter presses the main button, 0 to 4 log reps in reserve, Esc leaves the player. */
+  key(ev) {
+    if (!this.open || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    if (/^(INPUT|SELECT|TEXTAREA)$/.test(ev.target.tagName)) return;
+    const ph = this.phase;
+    const press = act => { const b = document.querySelector(`#player [data-act="${act}"]`); if (b) { ev.preventDefault(); b.click(); } };
+    switch (ev.key) {
+      case ' ': if (ev.target.tagName !== 'BUTTON') press('pl-pause'); break;
+      case 'ArrowRight': press('pl-skip'); break;
+      case 'ArrowLeft': press('pl-back'); break;
+      case '+': case '=': press('pl-plus'); break;
+      case '-': case '_': press('pl-minus'); break;
+      case 'Escape': press('pl-exit'); break;
+      case 'Enter':
+        if (ev.target.tagName === 'BUTTON') return;
+        press(['pl-done', 'pl-stop', 'pl-next', 'pl-finish'].find(a => document.querySelector(`#player [data-act="${a}"]`)) || '');
+        break;
+      default:
+        if (ph && ph.name === 'log' && /^[0-4]$/.test(ev.key)) {
+          const b = document.querySelector(`#player [data-act="pl-rir"][data-v="${ev.key}"]`);
+          if (b) { ev.preventDefault(); b.click(); }
+        }
+    }
   },
 
   async requestWake() {
@@ -330,9 +363,9 @@ const Player = {
     const step = this.step, ph = this.phase;
     const el = document.getElementById('player');
     const total = this.q.length;
-    const head = `<div class="pl-top"><span class="pl-section">${step.kind === 'rest' ? 'Rest' : esc(step.section)} · ${this.idx + 1}/${total}</span>
-      <button class="pl-x" data-act="pl-exit" aria-label="Exit player">✕</button></div>
-      <div class="pl-progress"><span style="width:${(this.idx / total) * 100}%"></span></div>`;
+    const head = `<div class="pl-top"><span class="pl-section">${step.kind === 'rest' ? 'Rest' : esc(step.section)} · step ${this.idx + 1} of ${total}</span>
+      <button class="pl-x" data-act="pl-exit" aria-label="Exit player">${icon('close')}</button></div>
+      <div class="pl-progress" role="progressbar" aria-label="Workout progress" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${this.idx}"><span style="width:${(this.idx / total) * 100}%"></span></div>`;
     let body = '';
 
     if (step.kind === 'rest') {
@@ -341,7 +374,7 @@ const Player = {
       body = `<div class="pl-eyebrow">${step.transition ? 'Switch exercise' : 'Rest'}</div>
         ${this.ring()}
         <div class="pl-next">${nxId ? animHTML(nxId) : ''}<div style="text-align:left"><small class="muted">Up next</small><br><strong>${esc(stepLabel(nx))}</strong></div></div>
-        <div class="row" style="justify-content:center"><button class="btn ghost" data-act="pl-add15">+15s</button><button class="btn" data-act="pl-skip">Skip rest</button></div>`;
+        <div class="row" style="justify-content:center"><button class="btn ghost" data-act="pl-add15" aria-label="Add 15 seconds">+15s</button><button class="btn" data-act="pl-skip">Skip rest</button></div>`;
     } else if (step.kind === 'interval') {
       const dId = drillAnimId(step.name);
       body = `<div class="pl-eyebrow">${ph.name === 'prep' ? 'Get ready' : ph.name === 'switch' ? 'Switch sides' : step.perSide ? (ph.side ? 'Second side' : 'First side') : 'Go'}</div>
@@ -362,12 +395,12 @@ const Player = {
         body = `<div class="pl-eyebrow">Hold${ex.target.perSide ? (ph.side ? ' · second side' : ' · first side') : ''}</div>${name}
           <p class="pl-sub">${setInfo} · target ${e.target}s</p>
           ${fig}${this.ring(true, !!fig)}
-          <button class="btn lg block pl-big" data-act="pl-stop">I'm down — stop</button>`;
+          <button class="btn lg block pl-big" data-act="pl-stop">I'm down: stop</button>`;
       } else if (ph.name === 'work') {
         body = `<div class="pl-eyebrow">${setInfo}${e.block === 'superset' ? ' · ' + esc(step.section) : ''}</div>${name}
           <p class="pl-sub">Target ${e.target} reps${ex.target.perSide ? ' per side' : ''}</p>
           ${fig || `<ul class="pl-cues">${ex.cues.slice(0, 2).map(c => `<li>${esc(c)}</li>`).join('')}</ul>`}
-          <div class="pl-counter"><button data-act="pl-minus" aria-label="One less">−</button><div id="pl-reps">${this.reps}</div><button data-act="pl-plus" aria-label="One more">+</button></div>
+          <div class="pl-counter"><button data-act="pl-minus" aria-label="One rep less">${icon('minus')}</button><div id="pl-reps" aria-live="polite" aria-label="Reps">${this.reps}</div><button data-act="pl-plus" aria-label="One rep more">${icon('plus')}</button></div>
           <button class="btn lg block pl-big" data-act="pl-done">Done</button>`;
       } else if (ph.name === 'log') {
         const result = ex.type === 'hold' ? `${Math.min(...this.holdVals)}s` : `${this.reps} reps`;
@@ -375,18 +408,26 @@ const Player = {
           <p class="pl-sub" style="margin-top:14px">${ex.type === 'hold'
             ? '<strong>How much was left in the tank?</strong> 0 = couldn’t hold a second longer · 4+ = plenty left'
             : '<strong>Reps in reserve?</strong> How many more clean reps could you have done?'}</p>
-          <div class="pl-rir">${RIR_OPTIONS.map(o => `<button data-act="pl-rir" data-v="${o.v}" class="${this.rir === o.v ? 'on' : ''}">${o.label}${o.sub ? `<small>${o.sub}</small>` : ''}</button>`).join('')}</div>
+          <div class="pl-rir" role="group" aria-label="Reps in reserve">${RIR_OPTIONS.map(o => `<button data-act="pl-rir" data-v="${o.v}" class="${this.rir === o.v ? 'on' : ''}" aria-pressed="${this.rir === o.v}">${o.label}${o.sub ? `<small>${o.sub}</small>` : ''}</button>`).join('')}</div>
           <p class="pl-sub" style="margin-top:14px">Any joint discomfort?</p>
-          <div class="chips" style="justify-content:center">${ex.joint_stress.map(j => `<button class="pain-chip ${this.pain.includes(j) ? 'on' : ''}" data-act="pl-pain" data-j="${j}">${JOINTS[j]}</button>`).join('')}</div>
+          <div class="chips" style="justify-content:center">${ex.joint_stress.map(j => `<button class="pain-chip ${this.pain.includes(j) ? 'on' : ''}" data-act="pl-pain" data-j="${j}" aria-pressed="${this.pain.includes(j)}">${JOINTS[j]}</button>`).join('')}</div>
           <button class="btn lg block pl-big" data-act="pl-next">Next <span id="pl-auto" class="muted"></span></button>`;
       }
     }
 
-    const ctrl = `<div class="pl-controls">
-      <button data-act="pl-back" aria-label="Previous step">⏮</button>
-      <button data-act="pl-pause" aria-label="${this.paused ? 'Resume' : 'Pause'}">${this.paused ? '▶' : '⏸'}</button>
-      <button data-act="pl-skip" aria-label="Skip step">⏭</button></div>`;
-    el.innerHTML = `${head}<div class="pl-main">${this.paused ? '<div class="pill warn" style="justify-self:center">Paused</div>' : ''}${body}</div>${ctrl}`;
+    const ctrl = `<div><div class="pl-controls">
+      <button data-act="pl-back" aria-label="Previous step">${icon('prev')}</button>
+      <button class="pl-main-btn" data-act="pl-pause" aria-label="${this.paused ? 'Resume' : 'Pause'}">${icon(this.paused ? 'play' : 'pause')}</button>
+      <button data-act="pl-skip" aria-label="Skip step">${icon('next')}</button></div>
+      <p class="pl-keys">Keys: <kbd>Space</kbd> pause · <kbd>←</kbd> <kbd>→</kbd> step · <kbd>+</kbd> <kbd>−</kbd> reps · <kbd>Enter</kbd> main button · <kbd>0</kbd>–<kbd>4</kbd> reps left · <kbd>Esc</kbd> exit</p></div>`;
+    const cat = step.kind === 'set' ? EX[state.active.entries[step.i].ex].movement_pattern : step.kind === 'interval' ? 'mobility' : null;
+    const focused = el.contains(document.activeElement) ? document.activeElement.dataset.act : null;
+    el.className = `player ${cat ? 's-' + PATTERN_STRIPE[cat] : 's-silver'}`;
+    el.innerHTML = `${head}<div class="pl-main">${this.paused ? '<div class="pill warn" style="justify-self:center" role="status">Paused</div>' : ''}${body}</div>${ctrl}`;
+    // Keep focus where it was; otherwise on the player itself, so Space and Enter work as shortcuts.
+    el.tabIndex = -1;
+    const again = (focused && el.querySelector(`[data-act="${focused}"]`)) || el;
+    if (document.activeElement !== again) again.focus({ preventScroll: true });
     bindAnims(el);
     this.updateClock();
   },
@@ -433,16 +474,18 @@ const Player = {
     const a = state.active;
     const sets = a.entries.reduce((n, e) => n + e.sets.filter(s => s.done).length, 0);
     document.getElementById('player').innerHTML = `
-      <div class="pl-top"><span class="pl-section">Complete</span><button class="pl-x" data-act="pl-exit" aria-label="Exit player">✕</button></div>
+      <div class="pl-top"><span class="pl-section">Complete</span><button class="pl-x" data-act="pl-exit" aria-label="Exit player">${icon('close')}</button></div>
       <div class="pl-main">
-        <div class="celebrate">🏁</div>
+        <div class="celebrate"><span class="tile xl s-lime">${picto('cheer')}</span></div>
         <h1 class="pl-name">Session complete</h1>
-        <p class="pl-sub">${sets} sets logged — one step closer to the zenith. Save it to update your targets and progressions.</p>
+        <p class="pl-sub">${sets} sets logged: one step closer to the zenith. Save it to update your targets and progressions.</p>
         <button class="btn lg block pl-big" data-act="pl-finish">Finish & save</button>
         <button class="btn ghost block" data-act="pl-exit">Review sets first</button>
       </div>`;
   },
 };
+
+document.addEventListener('keydown', ev => Player.key(ev));
 
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && Player.open) Player.requestWake();

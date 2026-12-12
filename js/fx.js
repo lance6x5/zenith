@@ -4,7 +4,7 @@
    chime is only ever a sound, never the only cue (the text always says what happened). */
 const Fx = (() => {
   const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const COLORS = ['#3987e5', '#f2c45a', '#199e70', '#ffffff', '#e0655b'];
+  const COLORS = ['var(--s-blue)', 'var(--s-green)', 'var(--s-silver)', 'var(--s-orange)', 'var(--s-lime)'];
   let audio = null;
 
   /** Scatter small coloured pieces out of the centre of `host`. */
