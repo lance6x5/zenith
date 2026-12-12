@@ -24,17 +24,17 @@ const EQUIPMENT = {
    two solid chairs and a towel — no specialised equipment. */
 const SETUPS = {
   home: {
-    name: 'Home — no equipment', icon: 'home',
+    name: 'Home — no equipment', icon: '🏠',
     desc: 'Floor, a wall, a sturdy table, two solid chairs and a towel. Pulling uses table rows and towel / floor-slide pulls.',
     equipment: { pullup_bar: false, dip_bars: true, rings: false, bands: false, parallettes: false },
   },
   home_bar: {
-    name: 'Home + pull-up bar', icon: 'home_bar',
+    name: 'Home + pull-up bar', icon: '🏠',
     desc: 'Everything above plus a doorway pull-up bar (about $25) — unlocks pull-ups, muscle-ups and levers.',
     equipment: { pullup_bar: true, dip_bars: true, rings: false, bands: false, parallettes: false },
   },
   gym: {
-    name: 'Gym or park', icon: 'gym',
+    name: 'Gym or park', icon: '🏋️',
     desc: 'Pull-up bar, dip bars, rings, resistance bands and parallettes.',
     equipment: { pullup_bar: true, dip_bars: true, rings: true, bands: true, parallettes: true },
   },

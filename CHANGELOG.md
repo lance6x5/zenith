@@ -8,6 +8,15 @@ running version shows in the app's footer. Every commit is also listed in [COMMI
 Hand edits are released automatically: the autosync watcher adds a new patch version with a
 "Manual edits" section, or adds to today's one if it is still the latest.
 
+## [0.17.0] - 2026-12-11
+### Added
+- The original design is back as the default; the new design is one tap away under Design: New. The Design: Classic | New switch sits in the top bar of both designs, works straight away and is remembered on this device. You stay signed in and on the same screen when you switch.
+- Both designs use the same people, plans and history, so nothing is lost either way. A person set to the Automatic theme in the new design follows the device in Classic too.
+- Both designs work offline, including switching between them.
+### Fixed
+- Classic light theme: secondary text, coloured labels and the exercise demo figures are now dark enough to read on the light page, and text boxes are light too.
+- Tooling: the New design lives in `new/` and is published with the site; a unit test covers the design switch.
+
 ## [0.16.0] - 2026-12-11
 ### Changed
 - A new look, drawn from the sports-programme design of the early 1970s: a white page (deep navy at night) with five pastel stripes. Each movement family has its own colour, the same everywhere: push light blue, pull green, legs orange, core silver, mobility light green. Programme phases take the stripe colours too.
@@ -246,6 +255,7 @@ Hand edits are released automatically: the autosync watcher adds a new patch ver
 - 104-week, 8-phase calisthenics program with 14 progression ladders, workout logging, rest timer,
   level-ups, benchmarks with charts, roadmap and settings.
 
+[0.17.0]: https://github.com/lance6x5/calisthenics-2-year-program/compare/v0.16.0...v0.17.0
 [0.16.0]: https://github.com/lance6x5/calisthenics-2-year-program/compare/v0.15.1...v0.16.0
 [0.15.1]: https://github.com/lance6x5/calisthenics-2-year-program/compare/v0.15.0...v0.15.1
 [0.14.3]: https://github.com/lance6x5/calisthenics-2-year-program/compare/v0.14.2...v0.14.3

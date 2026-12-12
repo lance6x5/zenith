@@ -716,7 +716,7 @@ function buildFigure(svg) {
     farArm: [mk('a-far a-ua'), mk('a-far a-fa')],
     torso: mk('a-torso'),
     neck: mk('a-neck'),
-    head: el('circle', { class: 'a-head', r: SEG.head - 1.5 }, g), // a little smaller, so the head sits apart from the body
+    head: el('circle', { class: 'a-head', r: SEG.head }, g),
     nearLeg: [mk('a-th'), mk('a-sh'), mk('a-foot')],
     nearArm: [mk('a-ua'), mk('a-fa')],
     towel: null,
@@ -758,7 +758,7 @@ const LIVE = new Set();
 
 /* mode 'hold' = show only the final held position (used while the person is actually holding). */
 function animHTML(id, cls = '', label, mode = '') {
-  return id && ANIM[id] ? `<div class="anim ${cls}" data-anim="${id}" data-cat="${EX[id]?.movement_pattern || 'mobility'}" ${mode ? `data-mode="${mode}"` : ''} role="img" aria-label="Animation of ${esc(label || EX[id]?.name || id)}"></div>` : '';
+  return id && ANIM[id] ? `<div class="anim ${cls}" data-anim="${id}" ${mode ? `data-mode="${mode}"` : ''} role="img" aria-label="Animation of ${esc(label || EX[id]?.name || id)}"></div>` : '';
 }
 
 function holdOnly(c) {
