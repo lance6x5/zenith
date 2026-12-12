@@ -8,6 +8,10 @@ running version shows in the app's footer. Every commit is also listed in [COMMI
 Hand edits are released automatically: the autosync watcher adds a new patch version with a
 "Manual edits" section, or adds to today's one if it is still the latest.
 
+## [0.17.1] - 2026-12-12
+### Changed
+- The new design is now what first-time visitors see. If you picked Classic, it stays your choice, and the Design switch is still there to change it any time.
+
 ## [0.17.0] - 2026-12-11
 ### Added
 - The original design is back as the default; the new design is one tap away under Design: New. The Design: Classic | New switch sits in the top bar of both designs, works straight away and is remembered on this device. You stay signed in and on the same screen when you switch.

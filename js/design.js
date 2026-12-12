@@ -1,7 +1,7 @@
 /* Zenith · © 2026 Silverlight DevTech. All rights reserved. */
 /* Design switch: Classic (the app folder) or New (new/). Both versions share the same saved data.
    The choice is kept on this device under localStorage 'zenith.design' ('classic' or 'new'); a first
-   visit gets Classic. Loaded in the <head> of both versions, so a page that isn't the chosen design
+   visit gets New. Loaded in the <head> of both versions, so a page that isn't the chosen design
    hands over before anything is drawn. location.replace keeps the Back button inside the chosen design.
    The <html> element says which version this is (data-design) and where the other one is (data-design-other). */
 const Design = (() => {
@@ -13,7 +13,7 @@ const Design = (() => {
 
   /** The stored choice, or null when storage can't be read (then no page ever redirects). */
   function chosen() {
-    try { return localStorage.getItem(KEY) === 'new' ? 'new' : 'classic'; } catch (e) { return null; }
+    try { return localStorage.getItem(KEY) === 'classic' ? 'classic' : 'new'; } catch (e) { return null; }
   }
   const goOther = () => location.replace(other + location.search + location.hash);
 
